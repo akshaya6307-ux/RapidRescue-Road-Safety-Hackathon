@@ -1,1 +1,168 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RapidRescue</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            text-align: center;
+        }
+
+        header {
+            background: #12304a;
+            color: white;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        h2 { color: #12304a; }
+
+        input, textarea {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            background: #e53935;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        .location {
+            background: #1769aa;
+        }
+
+        #result {
+            margin-top: 20px;
+            color: #1769aa;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            padding: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚑 RapidRescue</h1>
+    <p>Smart Emergency Response System</p>
+</header>
+
+<div class="container">
+
+    <h2>Emergency Assistance</h2>
+
+    <p>Report a road accident and share its location.</p>
+
+    <input type="text" id="name"
+        placeholder="Your Name">
+
+    <input type="number" id="people"
+        placeholder="Number of people needing help">
+
+    <textarea id="details"
+        placeholder="Describe the incident briefly"></textarea>
+
+    <br>
+
+    <button class="location" onclick="getLocation()">
+        📍 Get Current Location
+    </button>
+
+    <p id="result">Location not shared yet.</p>
+
+    <button onclick="showReport()">
+        🚨 Prepare Emergency Alert
+    </button>
+
+    <div id="report"></div>
+
+    <p>
+        <a href="tel:112">Call Emergency Number 112</a>
+    </p>
+
+</div>
+
+<footer>
+    <p>RapidRescue | Road Safety Hackathon 2027</p>
+    <p>This prototype does not automatically send alerts.</p>
+</footer>
+
+<script>
+let latitude = null;
+let longitude = null;
+
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                latitude = position.coords.latitude;
+                longitude = position.coords.longitude;
+
+                document.getElementById("result").innerHTML =
+                    "Location captured successfully!<br>" +
+                    "Latitude: " + latitude +
+                    "<br>Longitude: " + longitude;
+            },
+            function() {
+                alert("Unable to get location. Please allow location access.");
+            }
+        );
+    } else {
+        alert("Location is not supported.");
+    }
+}
+
+function showReport() {
+    let name = document.getElementById("name").value;
+    let people = document.getElementById("people").value;
+    let details = document.getElementById("details").value;
+
+    if (!name || !people || !details) {
+        alert("Please fill in all details.");
+        return;
+    }
+
+    if (latitude === null) {
+        alert("Please get your location first.");
+        return;
+    }
+
+    document.getElementById("report").innerHTML =
+        "<h3>Emergency Report Preview</h3>" +
+        "<p>Name: " + name + "</p>" +
+        "<p>People needing help: " + people + "</p>" +
+        "<p>Details: " + details + "</p>" +
+        "<p>Location: " + latitude + ", " + longitude + "</p>" +
+        "<p>Report prepared. Contact emergency services directly.</p>";
+}
+</script>
+
+</body>
+</html>
+
